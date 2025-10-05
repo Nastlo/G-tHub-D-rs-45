@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Basic Fetch Table</title>
+    
+    <style>
+        table { width: 100%; border-collapse: collapse; font-family: sans-serif; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; vertical-align: top; }
+        th { background-color: #f0f0f0; }
+    </style>
+</head>
+<body>
+
+    <h1>User Table</h1>
+    
+    <div id="table-container">
+    </div>
+
+    <script>
+        const API_URL = 'https://jsonplaceholder.typicode.com/posts';
+        const container = document.getElementById('table-container');
+
+        fetch(API_URL)
+            .then(response => response.json())
+            .then(data => {
+                let tableHTML = `
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Id</th>
+                                <th>Title</th>
+                                <th>Body</th>
+                                <th>Userid</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+
+                data.forEach(post => {
+                    tableHTML += `
+                        <tr>
+                            <td>${post.id}</td>
+                            <td>${post.title}</td>
+                            <td>${post.body}</td>
+                            <td>${post.userId}</td>
+                        </tr>
+                    `;
+                });
+                
+                tableHTML += `
+                        </tbody>
+                    </table>
+                `;
+
+                container.innerHTML = tableHTML;
+            })
+            .catch(error => {
+                container.innerHTML = '<p>Failed to load data.</p>';
+                console.error("Fetch Error:", error);
+            });
+
+    </script>
+</body>
+</html>
